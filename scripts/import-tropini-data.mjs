@@ -4,9 +4,10 @@
  *
  * Usage:
  *   node scripts/import-tropini-data.mjs
+ *   (legge tutti i .kml/.kmz nella cartella "dati/", esclusa da git: contiene dati dei clienti)
  *   node scripts/import-tropini-data.mjs --epim-export /tmp/epim-import/contacts.txt
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -568,12 +569,14 @@ async function main() {
   const epimRows = parseIsqlList(readFileSync(exportPath, "utf8")).map(epimToClient);
   console.log(`Contatti EPIM: ${epimRows.length}`);
 
-  const kmlFiles = [
-    join(ROOT, "public/location/test/doc.kml"),
-    join(ROOT, "public/location/doc.kml"),
-    join(ROOT, "public/location/marzo/doc.kml"),
-    join(ROOT, "31 05 2026 bis.kmz"),
-  ].filter(existsSync);
+  const datiDir = join(ROOT, "dati");
+  const kmlFiles = existsSync(datiDir)
+    ? readdirSync(datiDir, { recursive: true })
+        .filter((f) => /\.km[lz]$/i.test(f))
+        .sort()
+        .map((f) => join(datiDir, f))
+    : [];
+  if (!kmlFiles.length) console.warn("Nessun file .kml/.kmz in dati/: importo solo EPIM");
 
   const kmlClients = [];
   for (const f of kmlFiles) {

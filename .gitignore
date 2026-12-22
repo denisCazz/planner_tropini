@@ -48,5 +48,8 @@ next-env.d.ts
 # Documenti cliente caricati
 /uploads
 
-# Local data dumps (may contain credentials)
+# Local data dumps (customer data, may contain credentials)
+/dati/
+*.kml
+*.kmz
 *.epim

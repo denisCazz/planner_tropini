@@ -1,5 +1,11 @@
 import { readFileSync } from "fs";
-const txt = readFileSync("public/location/test/doc.kml", "utf8");
+
+const file = process.argv[2];
+if (!file) {
+  console.error("Usage: node scripts/analyze-styles.mjs <path-to-file.kml>");
+  process.exit(1);
+}
+const txt = readFileSync(file, "utf8");
 
 // Map: styleId → color (aabbggrr)
 const styleColors = {};

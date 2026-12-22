@@ -52,5 +52,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  // Only these known assets skip the login check. Never exclude "any path with a dot":
+  // that would serve every file under public/ to anyone.
+  matcher: [
+    "/((?!_next/static/|_next/image$|images/|favicon\\.ico$|favicon\\.svg$).*)",
+  ],
 };
