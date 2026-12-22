@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist } from "next/font/google";
 import { Toaster } from "sonner";
 import AppShell from "@/components/AppShell";
@@ -31,6 +32,13 @@ export default function RootLayout({
         <AppShell>{children}</AppShell>
         <Toaster position="top-right" richColors />
       </body>
+      <Script
+        src="https://umami.bitora.it/script.js"
+        data-website-id="18fd0b5d-8f7e-4deb-bae1-c8cb3ced3b51"
+        data-domains="planner.bitora.it"
+        data-exclude-search="true"
+        strategy="afterInteractive"
+      />
     </html>
   );
 }
